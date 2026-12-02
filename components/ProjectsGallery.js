@@ -38,10 +38,10 @@ function IntroPanel({ total }) {
 
 function ProjectSlide({ project, index, progress, parallax }) {
   // Image drifts slightly against the track direction = depth.
-  const imgX = useTransform(progress, [0, 1], ["7%", "-7%"]);
+  const imgX = useTransform(progress, [0, 1], ["0%", "0%"]);
 
   return (
-    <article className="group relative flex h-[min(70svh,620px)] w-[88vw] shrink-0 flex-col overflow-hidden rounded-3xl border border-ink-line/10 bg-white/70 shadow-xl shadow-ink/10 backdrop-blur-md transition-[transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-gold/20 dark:border-paper/10 dark:bg-ink-soft/70 sm:w-[75vw] md:w-[520px] lg:w-[640px] xl:w-[720px]">
+    <article className="group relative flex h-[min(50svh,620px)] md:h-[620px] w-[88vw] shrink-0 flex-col overflow-hidden rounded-3xl border border-ink-line/10 bg-white/70 shadow-xl shadow-ink/10 backdrop-blur-md transition-[transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-gold/20 dark:border-paper/10 dark:bg-ink-soft/70 sm:w-[75vw] md:w-[520px] lg:w-[640px] xl:w-[720px]">
       <a
         href={project.url || undefined}
         target="_blank"
