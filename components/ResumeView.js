@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FileText, Printer, Download, ExternalLink, X, Mail, Phone, MapPin, Github, Linkedin } from "lucide-react";
-import { profile, education, experience, skillGroups } from "@/lib/data";
+import { profile, education, experience, skillGroups, skillName } from "@/lib/data";
 import Card3D from "./Card3D";
 import Link from "next/link";
 
@@ -23,22 +23,22 @@ export default function ResumeView() {
               <div className="flex items-center gap-2">
                 <span className="eyebrow">Curriculum Vitae</span>
                 <span className="rounded-full bg-gold/15 px-2.5 py-0.5 font-mono text-[10px] font-normal text-gold-dark dark:text-gold">
-                  Enterprise Standard
+                  ATS-Friendly · 2 Pages
                 </span>
               </div>
               <h2 className="font-display text-2xl font-medium sm:text-3xl mt-2">
                 Looking for Rajesh Kumar&apos;s full resume?
               </h2>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink/70 dark:text-paper/70">
-                Detailed career trajectory, verified enterprise projects, technical architecture proficiencies,
-                and educational background — formatted for technical screeners and hiring committees.
+                7+ years of React.js, Next.js &amp; TypeScript experience, measurable impact (60% faster pages,
+                35% lower load times, 40% less dev effort), key projects and education — in one ATS-friendly PDF.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
 
               <Link
-                href="https://drive.google.com/file/d/1WJfMa0lgGlSltaej3WOkjq2OfdMjR0O1/view?usp=sharing"
+                href={profile.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper transition-all hover:shadow-lg dark:bg-gold dark:text-ink"
@@ -46,6 +46,13 @@ export default function ResumeView() {
                 <FileText className="h-4 w-4" />
                 View / Download CV
               </Link>
+              <a
+                href={`mailto:${profile.email}?subject=Interview%20request%20%E2%80%94%20Senior%20Front-End%20Developer`}
+                className="inline-flex items-center gap-2 rounded-full border border-ink-line/20 px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-gold dark:border-paper/20 dark:text-paper"
+              >
+                <Mail className="h-4 w-4" />
+                Schedule an Interview
+              </a>
               {/* <button
                 type="button"
                 onClick={() => setIsOpen(true)}
@@ -162,7 +169,7 @@ export default function ResumeView() {
                     {skillGroups.map((group) => (
                       <div key={group.title} className="rounded-xl border border-ink-line/10 bg-white/40 p-3 dark:border-paper/10 dark:bg-ink-soft/40">
                         <strong className="font-semibold text-ink dark:text-paper">{group.title}:</strong>
-                        <p className="mt-1 text-ink/70 dark:text-paper/70">{group.items.join(", ")}</p>
+                        <p className="mt-1 text-ink/70 dark:text-paper/70">{group.items.map(skillName).join(", ")}</p>
                       </div>
                     ))}
                   </div>
